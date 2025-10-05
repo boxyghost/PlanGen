@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="3508" viewBox="0 0 2480 3508">
+  {% set background = palette.neutral or '#FFFFFF' %}
+  <style>
+    .title { font-family: 'Arial', sans-serif; font-size: 120px; fill: {{ palette.primary }}; font-weight: bold; }
+    .subtitle { font-family: 'Arial', sans-serif; font-size: 56px; fill: {{ palette.secondary }}; }
+    .body { font-family: 'Arial', sans-serif; font-size: 48px; fill: {{ palette.accent }}; }
+    .list-item { font-family: 'Arial', sans-serif; font-size: 44px; fill: #333333; }
+  </style>
+  <rect x="0" y="0" width="2480" height="3508" fill="{{ background }}" />
+  <text class="title" x="180" y="240">{{ section.name }}</text>
+  <text class="subtitle" x="180" y="330">{{ theme|title }} Theme</text>
+  <text class="body" x="180" y="460">{{ section.description }}</text>
+  {% set y = 640 %}
+  {% for line in section.generated_content or [] %}
+  <text class="list-item" x="220" y="{{ y + loop.index0 * 80 }}">- {{ line }}</text>
+  {% endfor %}
+  {% if affirmations %}
+  <text class="subtitle" x="180" y="3000">Affirmations</text>
+  {% for affirmation in affirmations[:3] %}
+  <text class="list-item" x="220" y="{{ 3080 + loop.index0 * 70 }}">{{ affirmation }}</text>
+  {% endfor %}
+  {% endif %}
+  {% if quotes %}
+  <text class="subtitle" x="1400" y="3000">Quotes</text>
+  {% for quote in quotes[:2] %}
+  <text class="list-item" x="1440" y="{{ 3080 + loop.index0 * 90 }}" xml:space="preserve">{{ quote }}</text>
+  {% endfor %}
+  {% endif %}
+</svg>

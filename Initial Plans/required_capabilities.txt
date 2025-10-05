@@ -1,0 +1,44 @@
+# Required Capabilities
+
+1. OpenAI Integration
+   - Use the OpenAI API to generate planner text, quotes, affirmations, and filler copy.
+   - Example function: generate_planner_text(theme, sections) -> dict
+
+2. Figma API Integration
+   - Connect to the Figma REST API using a personal access token.
+   - Clone or reference a base Figma template file by ID.
+   - Modify text node content and color fills using node IDs or names.
+   - Replace placeholders such as {title}, {month}, {affirmation}, {primary_color}.
+   - Export each page (weekly, monthly, etc.) as PDF or PNG.
+   - Combine multiple page exports into one printable PDF.
+
+3. Color Palette System
+   - Load a random or theme-based palette from palettes.json.
+   - Apply primary, secondary, and accent colors to relevant layers in Figma templates.
+
+4. Mockup Generation
+   - Use Pillow (Python Imaging Library) or Smartmockups API to overlay exported planner pages onto stock mockup backgrounds.
+   - Save all generated mockups to /output/mockups/.
+
+5. Etsy API Integration
+   - Authenticate using OAuth (client credentials stored in .env).
+   - Create draft Etsy listings with generated planner names and descriptions.
+   - Upload planner PDF and mockup images automatically.
+   - Fill in SEO-optimized titles, tags, and descriptions.
+
+6. Automation Pipeline
+   - Main script: generate_planner.py
+     - Calls OpenAI → edits Figma → exports → creates mockups → uploads to Etsy.
+   - CLI usage example:
+     python generate_planner.py --theme pastel --pages weekly monthly notes
+   - Automatically log metadata (planner name, color scheme, file paths, listing ID) to a JSON or Google Sheet.
+
+7. Error Handling
+   - Retry failed API calls with exponential backoff.
+   - Skip missing nodes gracefully and log warnings.
+   - Validate successful Etsy draft creation before proceeding to next planner.
+
+8. Optional Enhancements
+   - Add a Streamlit dashboard to preview planner output.
+   - Include a scheduler (cron or APScheduler) for batch generation.
+   - Add analytics to track best-performing themes.

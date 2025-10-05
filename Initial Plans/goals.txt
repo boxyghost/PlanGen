@@ -1,0 +1,16 @@
+# Project: AI Planner Generator (Figma + Etsy Automation)
+
+## Goal
+Build a Python-based automation system that generates modular digital planner designs (weekly, monthly, notes, goals, todo) and exports them as printable PDFs ready to sell on Etsy.
+
+The system should:
+1. Interface with the Figma API for design manipulation.
+2. Use the OpenAI API for content and color scheme generation.
+3. Integrate with the Etsy API for listing automation (uploading PDFs, mockups, and SEO content).
+
+## Objectives
+- Automatically create fully designed planners with minimal manual input.
+- Support modular template combinations (weekly, monthly, notes, goals, etc.).
+- Support multiple color palettes and aesthetic themes.
+- Produce consistent, on-brand planner files ready for Etsy listing.
+- Run on demand or on a scheduled basis.

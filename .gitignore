@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+output/*
+!output/.gitkeep
+logs/*
+!logs/.gitkeep
+.env
+.env.*
+*.pyc
+.idea/
+.vscode/
+*.log

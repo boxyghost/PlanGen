@@ -1,0 +1,60 @@
+# Project Overview
+## Name
+AI Planner Generator — Automated Digital Planner Creation and Etsy Listing System
+
+## Concept
+This project automates the process of designing and publishing printable planner templates using AI and design APIs. It combines OpenAI for content generation, the Figma API for design manipulation and export, and the Etsy API for listing automation. 
+
+The system builds modular planners (weekly, monthly, notes, goals, to-do) using reusable vector templates and dynamically generated colors, text, and layouts. Each planner is exported as a high-quality printable PDF, paired with AI-generated product mockups, and uploaded to Etsy as a draft listing ready for sale.
+
+## Purpose
+The goal is to create a scalable, semi-passive income stream by generating a steady pipeline of new planner designs without requiring manual design work for each release. The project automates the most time-consuming steps of the digital product creation cycle:
+1. Writing planner content and labels.
+2. Editing and recoloring design templates.
+3. Exporting final assets for sale.
+4. Creating product mockups and Etsy listings.
+
+## Architecture Summary
+- **Input:**  
+  Themes, color palettes, planner type selection (weekly/monthly/etc.), and style prompts.
+- **Processing:**  
+  1. OpenAI generates planner text, affirmations, and quotes.  
+  2. Python scripts inject content and colors into Figma templates using the Figma API.  
+  3. Export pages to PDF and merge them into a single planner document.  
+  4. Generate product mockups for listing previews.  
+  5. Create Etsy draft listings with full metadata and uploads.
+- **Output:**  
+  Ready-to-sell planners, mockup images, and Etsy listing drafts.
+
+## Design Philosophy
+- Modular: Each planner section is built from reusable templates.
+- Thematic: Each design follows a cohesive palette and aesthetic (e.g., minimalist, boho, pastel).
+- Automated: Most steps can run on a schedule or with a single command.
+- Extensible: Can add new page templates, palettes, or export formats easily.
+
+## Key Integrations
+- **Figma API:** Template manipulation and PDF export.
+- **OpenAI API:** Text generation for planner content and metadata.
+- **Etsy API:** Listing creation and file upload.
+- **Pillow / Smartmockups:** Mockup image generation.
+- **CairoSVG / PyPDF2:** PDF rendering and merging.
+
+## Example Workflow
+1. User runs `python generate_planner.py --theme boho --pages weekly notes goals`
+2. The system:
+   - Generates text via OpenAI.
+   - Chooses a boho color palette.
+   - Fills Figma template placeholders with text and colors.
+   - Exports the completed planner to `/output/planners/boho_planner.pdf`.
+   - Creates mockup images in `/output/mockups/`.
+   - Uploads a draft Etsy listing with SEO description and tags.
+3. The user reviews and publishes the listing manually.
+
+## Long-Term Vision
+Once stable, this project can scale into:
+- Generating multiple planner series per theme automatically.
+- Expanding to Notion/Google Sheets versions for digital customers.
+- Integrating analytics to measure which colors, styles, or content perform best.
+
+## Outcome
+A fully automated system that turns AI-generated ideas into professional, sellable digital planners — combining creativity, automation, and passive income potential.

@@ -1,0 +1,52 @@
+{
+  "default_sections": ["weekly", "goals", "notes"],
+  "sections": {
+    "weekly": {
+      "name": "Weekly Overview",
+      "description": "Plan focus items, gratitude, and habit tracking for the week.",
+      "prompts": [
+        "weekly focus", "top three priorities", "habit tracker", "gratitude highlight"
+      ]
+    },
+    "monthly": {
+      "name": "Monthly Snapshot",
+      "description": "Map monthly goals, key dates, and budget focus.",
+      "prompts": [
+        "goal planning", "important dates", "budget check-in", "self-care plan"
+      ]
+    },
+    "goals": {
+      "name": "Goal Planner",
+      "description": "Break big goals into actionable milestones and checkpoints.",
+      "prompts": [
+        "quarterly goal", "milestones", "progress metric", "reward"
+      ]
+    },
+    "notes": {
+      "name": "Notes & Ideas",
+      "description": "Capture free-form notes, brainstorms, and ideas.",
+      "prompts": [
+        "brain dump", "quotes", "doodles", "action items"
+      ]
+    },
+    "todo": {
+      "name": "To-Do List",
+      "description": "Daily tasks with priority and completion tracking.",
+      "prompts": [
+        "task name", "priority", "due date", "status"
+      ]
+    }
+  },
+  "affirmations": [
+    "I create space for what matters most.",
+    "Progress arrives when I honor my plan.",
+    "I choose calm, clarity, and focus every day.",
+    "My routines support my happiest self.",
+    "Small steps today lead to big wins tomorrow."
+  ],
+  "quotes": [
+    "Success is the sum of small efforts, repeated day in and day out. - Robert Collier",
+    "What you get by achieving your goals is not as important as what you become by achieving your goals. - Zig Ziglar",
+    "The secret of getting ahead is getting started. - Mark Twain"
+  ]
+}

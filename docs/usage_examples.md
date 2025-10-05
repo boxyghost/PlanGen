@@ -1,0 +1,27 @@
+# Usage Examples
+
+## Generate a Planner
+```powershell
+python -m scripts.generate_planner --theme pastel --pages weekly goals todo --skip-etsy
+```
+- Reads palette from `themes/pastel.json`.
+- Builds content using OpenAI when credentials are present, otherwise uses the static prompt bank.
+- Renders SVG pages in `output/planners/` and merges them into `output/planners/pastel_planner.pdf`.
+- Creates a mockup preview in `output/mockups/`.
+
+## Inspect Planner Spec
+```powershell
+python -m scripts.generate_spec
+```
+- Prints the generated planner specification for the default theme and sections.
+
+## Lint and Format
+```powershell
+ruff check .
+black .
+```
+
+## Run Tests with Coverage
+```powershell
+python -m pytest --cov=scripts
+```

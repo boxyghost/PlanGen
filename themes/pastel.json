@@ -1,0 +1,9 @@
+{
+  "name": "Pastel Bloom",
+  "colors": {
+    "primary": "#FFB7C3",
+    "secondary": "#B9E3C6",
+    "accent": "#A1C5FF",
+    "neutral": "#FFFFFF"
+  }
+}

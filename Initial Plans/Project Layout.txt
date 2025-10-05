@@ -1,0 +1,26 @@
+planner-automation/
+│
+├── templates/
+│   ├── weekly.svg
+│   ├── monthly.svg
+│   ├── goals.svg
+│   ├── notes.svg
+│   └── todo.svg
+│
+├── themes/
+│   ├── minimalist.json
+│   ├── pastel.json
+│   └── boho.json
+│
+├── content/
+│   └── text_snippets.json
+│
+├── scripts/
+│   ├── generate_planner.py
+│   ├── combine_pages.py
+│   ├── export_pdf.py
+│   └── upload_to_etsy.py
+│
+└── output/
+    ├── planners/
+    └── mockups/

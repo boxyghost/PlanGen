@@ -1,0 +1,40 @@
+# Deliverables
+
+1. Python scripts implementing all main functionality:
+   - generate_spec.py
+   - fill_figma_template.py
+   - export_pdf.py
+   - generate_mockup.py
+   - upload_to_etsy.py
+
+2. Configuration files:
+   - api_keys.env for storing OpenAI, Figma, and Etsy credentials.
+   - palettes.json containing theme color palettes.
+   - templates.json mapping Figma node IDs to logical template names.
+
+3. Reusable Figma template JSON files:
+   - weekly.fig.json
+   - monthly.fig.json
+   - notes.fig.json
+   - goals.fig.json
+
+4. CLI interface for batch planner generation:
+   - Example:
+     python generate_planner.py --theme boho --pages weekly goals notes
+
+5. Example run that produces three planners end-to-end:
+   - Generates text content using OpenAI.
+   - Applies theme palette to Figma templates.
+   - Exports final multi-page PDFs.
+   - Creates product mockups.
+   - Uploads draft listings to Etsy.
+
+6. Documentation:
+   - setup_instructions.md explaining environment setup, API keys, and execution.
+   - architecture_diagram.png showing data flow between OpenAI, Figma, and Etsy.
+   - usage_examples.md with example commands and output previews.
+
+7. Output structure:
+   - /output/planners/ → final PDFs
+   - /output/mockups/ → preview images
+   - /logs/ → generation logs and API responses
