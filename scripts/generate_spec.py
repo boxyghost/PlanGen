@@ -26,7 +26,10 @@ def build_planner_spec(theme: str, section_keys: Iterable[str], config: AppConfi
 
     if config.openai_api_key:
         logger.info('Generating planner content with OpenAI for theme %s', theme)
-        client = OpenAIPlannerClient(config.openai_api_key)
+        client = OpenAIPlannerClient(
+            api_key=config.openai_api_key,
+            max_requests_per_minute=config.openai_requests_per_minute,
+        )
         generated_sections = client.generate_sections(theme, palette, base_sections)
         affirmations = client.generate_affirmations(theme)
         quotes = client.generate_quotes(theme)

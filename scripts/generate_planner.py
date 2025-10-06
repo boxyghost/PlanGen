@@ -28,7 +28,7 @@ def main() -> None:
         sections = load_default_sections()
     logger.info('Generating planner for theme=%s sections=%s', args.theme, sections)
 
-    ensure_templates_exist(sections)
+    ensure_templates_exist(sections, config)
     spec = build_planner_spec(args.theme, sections, config)
     svg_paths = render_planner_templates(spec, config)
     bundle = export_planner_pdf(spec, svg_paths, config)

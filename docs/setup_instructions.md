@@ -12,6 +12,8 @@
    python -m pip install -r requirements.txt
    ```
 4. Copy `env.example` to `.env` and fill in API credentials for OpenAI, Figma, and Etsy.
+   - Adjust `OPENAI_REQUESTS_PER_MINUTE` to match your quota (defaults to 3; set to 0 to disable throttling).
+   - If `FIGMA_TOKEN` and `FIGMA_FILE_KEY` are set, missing SVG templates will be fetched automatically from frames whose names match the section titles.
 5. Run the smoke test pipeline:
    ```powershell
    python -m pytest

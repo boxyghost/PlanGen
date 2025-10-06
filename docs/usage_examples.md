@@ -25,3 +25,11 @@ black .
 ```powershell
 python -m pytest --cov=scripts
 ```
+
+## Sync Templates from Figma
+```powershell
+python -m scripts.generate_planner --theme boho --pages weekly goals notes --skip-etsy
+```
+- When `FIGMA_TOKEN` and `FIGMA_FILE_KEY` are set, missing section templates are pulled from matching Figma frames and saved to `templates/remote/` automatically.
+- Frame names should match the section names (e.g., `Weekly Overview`) so the downloader can locate them.
+- Local `.svg.jinja` files still take priority, allowing you to mix Figma layouts with dynamic Jinja content.

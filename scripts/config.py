@@ -15,6 +15,7 @@ class AppConfig(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     openai_api_key: str | None = Field(default=None, alias='OPENAI_API_KEY')
+    openai_requests_per_minute: int | None = Field(default=None, alias='OPENAI_REQUESTS_PER_MINUTE')
     figma_token: str | None = Field(default=None, alias='FIGMA_TOKEN')
     figma_file_key: str | None = Field(default=None, alias='FIGMA_FILE_KEY')
     etsy_api_key: str | None = Field(default=None, alias='ETSY_API_KEY')
