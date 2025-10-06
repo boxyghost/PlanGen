@@ -31,16 +31,23 @@ def export_planner_pdf(spec: PlannerSpec, svg_paths: dict[str, Path], config: Ap
         pdf_path = config.planners_dir / f"{slugify(spec.theme)}_{slugify(section.name)}.pdf"
         preview_png_path = config.planners_dir / f"{slugify(spec.theme)}_{slugify(section.name)}.png"
 
-        if cairosvg and svg_path and svg_path.exists():
+        preview_png_path.parent.mkdir(parents=True, exist_ok=True)
+
+        rendered_with_cairo = False
+        if svg_path and svg_path.exists() and cairosvg:
             logger.debug('Converting %s to %s using CairoSVG', svg_path, pdf_path)
             svg_content = svg_path.read_text(encoding='utf-8')
             try:
-                pdf_bytes = cairosvg.svg2pdf(bytestring=svg_content.encode('utf-8'))
-                pdf_path.write_bytes(pdf_bytes)
-            except OSError as exc:  # pragma: no cover
+                bytestring = svg_content.encode('utf-8')
+                pdf_bytes = cairosvg.svg2pdf(bytestring=bytestring)
+                png_bytes = cairosvg.svg2png(bytestring=bytestring)
+            except (OSError, ValueError) as exc:  # pragma: no cover
                 logger.warning('Cairo conversion failed (%s); generating Pillow layout instead.', exc)
-                _render_section_with_pillow(section, spec, pdf_path, preview_png_path)
-        else:
+            else:
+                pdf_path.write_bytes(pdf_bytes)
+                preview_png_path.write_bytes(png_bytes)
+                rendered_with_cairo = True
+        if not rendered_with_cairo:
             logger.info('Rendering section %s with Pillow layout renderer.', section.name)
             _render_section_with_pillow(section, spec, pdf_path, preview_png_path)
 
@@ -83,7 +90,7 @@ def _render_section_with_pillow(
     content_start = top_offset + 80
     for idx, line in enumerate(section.generated_content or []):
         y = content_start + idx * 60
-        draw.text((MARGIN + 20, y), f"• {line}", font=bullet_font, fill=TEXT_COLOR)
+        draw.text((MARGIN + 20, y), f"\u2022 {line}", font=bullet_font, fill=TEXT_COLOR)
 
     # Sidebar with palette
     sidebar_left = CANVAS_SIZE[0] - MARGIN - 260
@@ -103,13 +110,13 @@ def _render_section_with_pillow(
     draw.text((MARGIN + 20, footer_top), 'Affirmations', font=subtitle_font, fill=TEXT_COLOR)
     for idx, affirmation in enumerate(spec.affirmations[:3]):
         y = footer_top + 70 + idx * 50
-        draw.text((MARGIN + 40, y), f"– {affirmation}", font=bullet_font, fill=TEXT_COLOR)
+        draw.text((MARGIN + 40, y), f"- {affirmation}", font=bullet_font, fill=TEXT_COLOR)
 
     quotes_top = footer_top + 220
     draw.text((MARGIN + 20, quotes_top), 'Quotes', font=subtitle_font, fill=TEXT_COLOR)
     for idx, quote in enumerate(spec.quotes[:2]):
         y = quotes_top + 70 + idx * 60
-        draw.multiline_text((MARGIN + 40, y), f"“{quote}”", font=body_font, fill=TEXT_COLOR, spacing=6)
+        draw.multiline_text((MARGIN + 40, y), f'"{quote}"', font=body_font, fill=TEXT_COLOR, spacing=6)
 
     preview_png_path.parent.mkdir(parents=True, exist_ok=True)
     image.save(preview_png_path, format='PNG')
